@@ -1,0 +1,51 @@
+{{define "content"}}
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-semibold">School settings</h1>
+</div>
+
+{{if .Error}}<div class="mb-4 text-sm rounded bg-red-50 text-red-700 px-3 py-2">{{.Error}}</div>{{end}}
+
+<div class="bg-white border border-gray-200 rounded-lg p-5 mb-6 max-w-2xl">
+  <h2 class="font-medium mb-2">WhatsApp callback URL</h2>
+  <p class="text-sm text-gray-600 mb-2">Point your upstream messaging service at this URL. It will receive inbound messages and status updates for every subject in this school.</p>
+  <div class="font-mono text-xs bg-gray-50 border border-gray-200 rounded px-3 py-2 break-all">{{.CallbackURL}}</div>
+  <p class="text-xs text-gray-500 mt-2">
+    {{if .HasSharedSecret}}
+      ✅ A shared secret is configured. The upstream must send <span class="font-mono">X-Callback-Secret: &lt;your value&gt;</span> with every request.
+    {{else}}
+      ⚠️ No shared secret configured. Set <span class="font-mono">CALLBACK_SHARED_SECRET</span> in the server env and restart to require <span class="font-mono">X-Callback-Secret</span>.
+    {{end}}
+  </p>
+</div>
+
+<form method="post" action="/settings" class="bg-white border border-gray-200 rounded-lg p-5 space-y-4 max-w-2xl">
+  <div>
+    <label class="block text-sm mb-1">School name</label>
+    <input name="name" required value="{{.School.Name}}" class="w-full border border-gray-300 rounded px-3 py-2">
+  </div>
+
+  <hr class="border-gray-200">
+  <h2 class="font-medium">AI provider</h2>
+  <div>
+    <label class="block text-sm mb-1">Provider</label>
+    <select name="ai_provider" class="w-full border border-gray-300 rounded px-3 py-2">
+      <option value="claude" {{if eq .School.AIProvider "claude"}}selected{{end}}>Anthropic Claude</option>
+      <option value="openai" {{if eq .School.AIProvider "openai"}}selected{{end}}>OpenAI</option>
+    </select>
+  </div>
+  <div>
+    <label class="block text-sm mb-1">Model</label>
+    <input name="ai_model" value="{{.School.AIModel}}" placeholder="claude-sonnet-4-6 / gpt-4o-mini" class="w-full border border-gray-300 rounded px-3 py-2 font-mono text-sm">
+    <p class="text-xs text-gray-500 mt-1">Leave blank to use the default ({{.DefaultClaudeModel}} for Claude, {{.DefaultOpenAIModel}} for OpenAI).</p>
+  </div>
+  <div>
+    <label class="block text-sm mb-1">API key {{if .HasKey}}<span class="text-xs text-gray-500">(stored — leave blank to keep)</span>{{end}}</label>
+    <input name="ai_api_key" type="password" placeholder="{{if .HasKey}}••••••••••••{{else}}sk-... or sk-ant-...{{end}}" class="w-full border border-gray-300 rounded px-3 py-2 font-mono text-xs">
+    <p class="text-xs text-gray-500 mt-1">Stored encrypted at rest. Used to answer students' WhatsApp questions.</p>
+  </div>
+
+  <div class="flex justify-end">
+    <button class="bg-emerald-600 text-white rounded px-4 py-2 hover:bg-emerald-700">Save settings</button>
+  </div>
+</form>
+{{end}}

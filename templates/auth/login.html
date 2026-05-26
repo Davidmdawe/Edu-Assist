@@ -1,0 +1,19 @@
+{{define "content"}}
+<div class="w-full max-w-sm bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+  <h1 class="text-xl font-semibold mb-1">Sign in</h1>
+  <p class="text-sm text-gray-500 mb-4">School portal · WhatsApp tutors</p>
+  {{if .Error}}<div class="mb-3 text-sm rounded bg-red-50 text-red-700 px-3 py-2">{{.Error}}</div>{{end}}
+  <form method="post" action="/login" class="space-y-3">
+    <div>
+      <label class="block text-sm mb-1">Email</label>
+      <input name="email" type="email" required value="{{.Email}}" class="w-full border border-gray-300 rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">Password</label>
+      <input name="password" type="password" required class="w-full border border-gray-300 rounded px-3 py-2">
+    </div>
+    <button class="w-full bg-emerald-600 text-white rounded py-2 hover:bg-emerald-700">Sign in</button>
+  </form>
+  <p class="mt-4 text-sm text-gray-600">New school? <a class="text-emerald-700 hover:underline" href="/register">Create an account</a>.</p>
+</div>
+{{end}}

@@ -1,0 +1,53 @@
+{{define "content"}}
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-semibold">{{.Title}}</h1>
+  <a href="/teachers" class="text-sm text-gray-500 hover:text-gray-700">← Back</a>
+</div>
+
+{{if .Error}}<div class="mb-4 text-sm rounded bg-red-50 text-red-700 px-3 py-2">{{.Error}}</div>{{end}}
+
+<form method="post" action="{{if .Teacher.ID}}/teachers/{{.Teacher.ID}}{{else}}/teachers{{end}}" class="bg-white border border-gray-200 rounded-lg p-5 space-y-4 max-w-2xl">
+  <div>
+    <label class="block text-sm mb-1">Name</label>
+    <input name="name" required value="{{.Teacher.Name}}" class="w-full border border-gray-300 rounded px-3 py-2">
+  </div>
+  <div>
+    <label class="block text-sm mb-1">Email</label>
+    <input name="email" type="email" required value="{{.Teacher.Email}}" class="w-full border border-gray-300 rounded px-3 py-2">
+  </div>
+  <div>
+    <label class="block text-sm mb-1">{{if .Teacher.ID}}New password (leave blank to keep){{else}}Password{{end}}</label>
+    <input name="password" type="password" {{if not .Teacher.ID}}required minlength="8"{{end}} class="w-full border border-gray-300 rounded px-3 py-2">
+  </div>
+  <div>
+    <label class="block text-sm mb-1">Role</label>
+    <select name="role" class="w-full border border-gray-300 rounded px-3 py-2">
+      <option value="teacher" {{if eq .Teacher.Role "teacher"}}selected{{end}}>Teacher</option>
+      <option value="admin"   {{if eq .Teacher.Role "admin"}}selected{{end}}>Admin / Principal</option>
+    </select>
+  </div>
+  <div>
+    <label class="block text-sm mb-2">Assigned subjects</label>
+    <div class="grid grid-cols-2 gap-2">
+      {{$assigned := .Teacher.Subjects}}
+      {{range .Subjects}}
+        {{$sid := .ID}}
+        <label class="flex items-center gap-2 text-sm">
+          <input type="checkbox" name="subject_ids" value="{{.ID}}"
+            {{range $assigned}}{{if eq .ID $sid}}checked{{end}}{{end}}>
+          {{.Name}}
+        </label>
+      {{end}}
+    </div>
+  </div>
+  <div class="flex justify-end">
+    <button class="bg-emerald-600 text-white rounded px-4 py-2 hover:bg-emerald-700">Save teacher</button>
+  </div>
+</form>
+
+{{if .Teacher.ID}}
+<form method="post" action="/teachers/{{.Teacher.ID}}/delete" class="mt-6 max-w-2xl" onsubmit="return confirm('Delete this user?')">
+  <button class="text-sm text-red-700 hover:underline">Delete user</button>
+</form>
+{{end}}
+{{end}}

@@ -1,0 +1,11 @@
+.env
+.env.*
+*.exe
+*.out
+.git/
+.gitignore
+.vscode/
+.idea/
+*.md
+!README.md
+SESSION_LOG.md

@@ -1,0 +1,39 @@
+{{define "content"}}
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-semibold">Subjects</h1>
+  {{if .CurrentUser.IsAdmin}}
+    <a href="/subjects/new" class="bg-emerald-600 text-white text-sm rounded px-3 py-2 hover:bg-emerald-700">+ New subject</a>
+  {{end}}
+</div>
+
+<div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+      <tr>
+        <th class="text-left px-4 py-2">Name</th>
+        <th class="text-left px-4 py-2">Code</th>
+        <th class="text-left px-4 py-2">WhatsApp #ID</th>
+        <th class="text-left px-4 py-2">Teachers</th>
+        <th class="text-left px-4 py-2">Students</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100">
+      {{range .Subjects}}
+      <tr>
+        <td class="px-4 py-2 font-medium">{{.Name}}</td>
+        <td class="px-4 py-2 text-gray-600">{{.Code}}</td>
+        <td class="px-4 py-2 font-mono text-xs text-gray-600">{{.WAPhoneNumberID}}</td>
+        <td class="px-4 py-2">{{len .Teachers}}</td>
+        <td class="px-4 py-2">{{len .Students}}</td>
+        <td class="px-4 py-2 text-right">
+          <a href="/subjects/{{.ID}}/edit" class="text-emerald-700 hover:underline">Edit</a>
+        </td>
+      </tr>
+      {{else}}
+      <tr><td colspan="6" class="px-4 py-8 text-center text-gray-500">No subjects yet.</td></tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

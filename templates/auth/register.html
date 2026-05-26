@@ -1,0 +1,28 @@
+{{define "content"}}
+<div class="w-full max-w-md bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+  <h1 class="text-xl font-semibold mb-1">Create your school</h1>
+  <p class="text-sm text-gray-500 mb-4">You'll be the school admin. You can add teachers and students after sign-up.</p>
+  {{if .Error}}<div class="mb-3 text-sm rounded bg-red-50 text-red-700 px-3 py-2">{{.Error}}</div>{{end}}
+  <form method="post" action="/register" class="space-y-3">
+    <div>
+      <label class="block text-sm mb-1">School name</label>
+      <input name="school_name" required value="{{.SchoolName}}" class="w-full border border-gray-300 rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">Your name</label>
+      <input name="name" required value="{{.Name}}" class="w-full border border-gray-300 rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">Email</label>
+      <input name="email" type="email" required value="{{.Email}}" class="w-full border border-gray-300 rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">Password</label>
+      <input name="password" type="password" required minlength="8" class="w-full border border-gray-300 rounded px-3 py-2">
+      <p class="text-xs text-gray-500 mt-1">Minimum 8 characters.</p>
+    </div>
+    <button class="w-full bg-emerald-600 text-white rounded py-2 hover:bg-emerald-700">Create school</button>
+  </form>
+  <p class="mt-4 text-sm text-gray-600">Already have an account? <a class="text-emerald-700 hover:underline" href="/login">Sign in</a>.</p>
+</div>
+{{end}}

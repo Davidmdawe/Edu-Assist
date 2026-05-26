@@ -1,0 +1,47 @@
+{{define "content"}}
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-semibold">{{.Title}}</h1>
+  <a href="/students" class="text-sm text-gray-500 hover:text-gray-700">← Back</a>
+</div>
+
+{{if .Error}}<div class="mb-4 text-sm rounded bg-red-50 text-red-700 px-3 py-2">{{.Error}}</div>{{end}}
+
+<form method="post" action="{{if .Student.ID}}/students/{{.Student.ID}}{{else}}/students{{end}}" class="bg-white border border-gray-200 rounded-lg p-5 space-y-4 max-w-2xl">
+  <div>
+    <label class="block text-sm mb-1">Full name</label>
+    <input name="name" required value="{{.Student.Name}}" class="w-full border border-gray-300 rounded px-3 py-2">
+  </div>
+  <div>
+    <label class="block text-sm mb-1">WhatsApp number</label>
+    <input name="phone_number" required value="{{.Student.PhoneNumber}}" placeholder="+27821234567" class="w-full border border-gray-300 rounded px-3 py-2 font-mono">
+    <p class="text-xs text-gray-500 mt-1">E.164 format. Only this exact number can chat with the bot.</p>
+  </div>
+  <div>
+    <label class="block text-sm mb-1">Grade (optional)</label>
+    <input name="grade" value="{{.Student.Grade}}" class="w-full border border-gray-300 rounded px-3 py-2">
+  </div>
+  <div>
+    <label class="block text-sm mb-2">Subjects</label>
+    <div class="grid grid-cols-2 gap-2">
+      {{$enrolled := .Student.Subjects}}
+      {{range .Subjects}}
+        {{$sid := .ID}}
+        <label class="flex items-center gap-2 text-sm">
+          <input type="checkbox" name="subject_ids" value="{{.ID}}"
+            {{range $enrolled}}{{if eq .ID $sid}}checked{{end}}{{end}}>
+          {{.Name}}
+        </label>
+      {{end}}
+    </div>
+  </div>
+  <div class="flex justify-end">
+    <button class="bg-emerald-600 text-white rounded px-4 py-2 hover:bg-emerald-700">Save student</button>
+  </div>
+</form>
+
+{{if and .Student.ID .CurrentUser.IsAdmin}}
+<form method="post" action="/students/{{.Student.ID}}/delete" class="mt-6 max-w-2xl" onsubmit="return confirm('Delete this student?')">
+  <button class="text-sm text-red-700 hover:underline">Delete student</button>
+</form>
+{{end}}
+{{end}}

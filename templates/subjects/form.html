@@ -1,0 +1,67 @@
+{{define "content"}}
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-semibold">{{.Title}}</h1>
+  <a href="/subjects" class="text-sm text-gray-500 hover:text-gray-700">← Back</a>
+</div>
+
+{{if .Error}}<div class="mb-4 text-sm rounded bg-red-50 text-red-700 px-3 py-2">{{.Error}}</div>{{end}}
+
+<form method="post" action="{{if .Subject.ID}}/subjects/{{.Subject.ID}}{{else}}/subjects{{end}}" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div class="bg-white border border-gray-200 rounded-lg p-5 space-y-3">
+    <h2 class="font-medium">Basic</h2>
+    <div>
+      <label class="block text-sm mb-1">Subject name</label>
+      <input name="name" required value="{{.Subject.Name}}" placeholder="e.g. Maths" class="w-full border border-gray-300 rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">Code (optional)</label>
+      <input name="code" value="{{.Subject.Code}}" placeholder="MAT-10" class="w-full border border-gray-300 rounded px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">AI system prompt</label>
+      <textarea name="system_prompt" rows="6" class="w-full border border-gray-300 rounded px-3 py-2" placeholder="You are a patient maths tutor for Grade 10 students...">{{.Subject.SystemPrompt}}</textarea>
+      <p class="text-xs text-gray-500 mt-1">Leave blank to use a sensible default based on the subject name.</p>
+    </div>
+  </div>
+
+  <div class="bg-white border border-gray-200 rounded-lg p-5 space-y-3">
+    <h2 class="font-medium">WhatsApp line</h2>
+    <p class="text-xs text-gray-500 -mt-1">Inbound is delivered via the upstream messaging service's callback. Outbound replies are sent directly to Meta using the access token below.</p>
+    <div>
+      <label class="block text-sm mb-1">Phone number ID</label>
+      <input name="wa_phone_number_id" value="{{.Subject.WAPhoneNumberID}}" placeholder="e.g. 123456789012345" class="w-full border border-gray-300 rounded px-3 py-2 font-mono text-xs">
+      <p class="text-xs text-gray-500 mt-1">Used to route inbound callbacks to this subject.</p>
+    </div>
+    <div>
+      <label class="block text-sm mb-1">Messaging service client_id (optional)</label>
+      <input name="messaging_client_id" value="{{.Subject.MessagingClientID}}" placeholder="d65d63ca-ecc9-44e2-..." class="w-full border border-gray-300 rounded px-3 py-2 font-mono text-xs">
+      <p class="text-xs text-gray-500 mt-1">If set, callbacks with a different client_id will be rejected.</p>
+    </div>
+    <div>
+      <label class="block text-sm mb-1">WhatsApp Business Account ID (optional)</label>
+      <input name="wa_business_acct_id" value="{{.Subject.WABusinessAcctID}}" class="w-full border border-gray-300 rounded px-3 py-2 font-mono text-xs">
+    </div>
+    <div>
+      <label class="block text-sm mb-1">Meta access token (for outbound) {{if .HasToken}}<span class="text-xs text-gray-500">(stored — leave blank to keep)</span>{{end}}</label>
+      <input name="wa_access_token" type="password" placeholder="{{if .HasToken}}••••••••••••{{else}}EAAGm...{{end}}" class="w-full border border-gray-300 rounded px-3 py-2 font-mono text-xs">
+    </div>
+    {{if .CallbackURL}}
+    <div class="text-xs text-gray-600 bg-gray-50 rounded p-3 border border-gray-200">
+      <div class="font-medium mb-1">Configure in your messaging service:</div>
+      <div class="font-mono break-all">{{.CallbackURL}}</div>
+      <div class="mt-1">Header (if a shared secret is configured): <span class="font-mono">X-Callback-Secret: &lt;value&gt;</span></div>
+    </div>
+    {{end}}
+  </div>
+
+  <div class="md:col-span-2 flex items-center justify-end">
+    <button class="bg-emerald-600 text-white rounded px-4 py-2 hover:bg-emerald-700">Save subject</button>
+  </div>
+</form>
+
+{{if .Subject.ID}}
+<form method="post" action="/subjects/{{.Subject.ID}}/delete" class="mt-6" onsubmit="return confirm('Delete subject and all its conversations?')">
+  <button class="text-sm text-red-700 hover:underline">Delete subject</button>
+</form>
+{{end}}
+{{end}}

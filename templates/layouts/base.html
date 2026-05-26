@@ -1,0 +1,30 @@
+{{define "base.html"}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · WhatsApp Edu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <style>
+    body { background: #f7f7f5; }
+    .chat-bubble-in  { background:#fff; border:1px solid #e5e5e5; }
+    .chat-bubble-out { background:#dcf8c6; }
+  </style>
+</head>
+<body class="min-h-screen text-gray-900">
+  {{if .CurrentUser}}
+    {{template "nav.html" .}}
+    <main class="max-w-6xl mx-auto px-6 py-8">
+      {{if .Flash}}<div class="mb-4 rounded bg-amber-100 text-amber-900 px-3 py-2 text-sm">{{.Flash}}</div>{{end}}
+      {{template "content" .}}
+    </main>
+  {{else}}
+    <main class="min-h-screen flex items-center justify-center px-4">
+      {{template "content" .}}
+    </main>
+  {{end}}
+</body>
+</html>
+{{end}}

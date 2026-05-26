@@ -1,0 +1,21 @@
+{{define "content"}}
+{{range .Messages}}
+  {{if eq .Direction "in"}}
+    <div class="flex justify-start">
+      <div class="chat-bubble-in rounded-lg px-3 py-2 max-w-[80%] text-sm">
+        {{.Body}}
+        <div class="text-[10px] text-gray-400 mt-1">{{.CreatedAt.Format "Jan 2, 15:04"}}</div>
+      </div>
+    </div>
+  {{else}}
+    <div class="flex justify-end">
+      <div class="chat-bubble-out rounded-lg px-3 py-2 max-w-[80%] text-sm">
+        {{.Body}}
+        <div class="text-[10px] text-gray-500 mt-1 text-right">🤖 {{.CreatedAt.Format "Jan 2, 15:04"}}</div>
+      </div>
+    </div>
+  {{end}}
+{{else}}
+  <div class="text-sm text-gray-500 text-center py-6">No messages yet.</div>
+{{end}}
+{{end}}

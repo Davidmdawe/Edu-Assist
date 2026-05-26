@@ -1,0 +1,56 @@
+{{define "content"}}
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-semibold">Dashboard</h1>
+  <a href="/inbox" class="text-sm text-emerald-700 hover:underline">Open inbox →</a>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+  {{with .Stats}}
+    <div class="bg-white border border-gray-200 rounded-lg p-4">
+      <div class="text-xs uppercase text-gray-500">Subjects</div>
+      <div class="text-2xl font-semibold">{{.Subjects}}</div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-4">
+      <div class="text-xs uppercase text-gray-500">Teachers</div>
+      <div class="text-2xl font-semibold">{{.Teachers}}</div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-4">
+      <div class="text-xs uppercase text-gray-500">Students</div>
+      <div class="text-2xl font-semibold">{{.Students}}</div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-4">
+      <div class="text-xs uppercase text-gray-500">Conversations</div>
+      <div class="text-2xl font-semibold">{{.Conversations}}</div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-4">
+      <div class="text-xs uppercase text-gray-500">Messages today</div>
+      <div class="text-2xl font-semibold">{{.MessagesToday}}</div>
+    </div>
+  {{end}}
+</div>
+
+<div class="bg-white border border-gray-200 rounded-lg">
+  <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+    <h2 class="font-medium">Recent conversations</h2>
+    <a class="text-sm text-emerald-700 hover:underline" href="/inbox">View all</a>
+  </div>
+  {{if .Recent}}
+  <ul class="divide-y divide-gray-100">
+    {{range .Recent}}
+    <li>
+      <a href="/inbox/{{.ID}}" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-50">
+        <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-semibold">{{slice .Student.Name 0 1}}</div>
+        <div class="flex-1">
+          <div class="text-sm font-medium">{{.Student.Name}} <span class="text-gray-400">·</span> <span class="text-gray-600">{{.Subject.Name}}</span></div>
+          <div class="text-xs text-gray-500">{{.Student.PhoneNumber}}</div>
+        </div>
+        <div class="text-xs text-gray-400">{{.LastMessageAt.Format "Jan 2, 15:04"}}</div>
+      </a>
+    </li>
+    {{end}}
+  </ul>
+  {{else}}
+  <div class="px-4 py-8 text-sm text-gray-500 text-center">No conversations yet. Add a subject with WhatsApp credentials and enrol students to get started.</div>
+  {{end}}
+</div>
+{{end}}

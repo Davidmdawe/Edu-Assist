@@ -1,0 +1,34 @@
+# Secrets — NEVER commit
+.env
+.env.*
+!.env.example
+
+# Compiled binaries
+*.exe
+*.test
+*.out
+*.dll
+*.so
+*.dylib
+/server
+/whatsapp-edu
+
+# Go build cache & vendor
+/vendor/
+/bin/
+/dist/
+
+# IDE / tooling
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

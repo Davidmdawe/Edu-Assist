@@ -1,0 +1,29 @@
+{{define "content"}}
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-semibold">Inbox</h1>
+  <form method="get" class="flex items-center gap-2">
+    <label class="text-sm text-gray-600">Subject</label>
+    <select name="subject_id" onchange="this.form.submit()" class="border border-gray-300 rounded px-2 py-1 text-sm">
+      <option value="0">All</option>
+      {{range .Subjects}}
+        <option value="{{.ID}}" {{if eq (printf "%d" .ID) (printf "%d" $.SelectedSubject)}}selected{{end}}>{{.Name}}</option>
+      {{end}}
+    </select>
+  </form>
+</div>
+
+<div class="bg-white border border-gray-200 rounded-lg divide-y divide-gray-100">
+  {{range .Conversations}}
+    <a href="/inbox/{{.ID}}" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-50">
+      <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-semibold">{{slice .Student.Name 0 1}}</div>
+      <div class="flex-1 min-w-0">
+        <div class="text-sm font-medium truncate">{{.Student.Name}} <span class="text-gray-400">·</span> <span class="text-gray-600">{{.Subject.Name}}</span></div>
+        <div class="text-xs text-gray-500 truncate">{{.Student.PhoneNumber}}</div>
+      </div>
+      <div class="text-xs text-gray-400 whitespace-nowrap">{{if not .LastMessageAt.IsZero}}{{.LastMessageAt.Format "Jan 2, 15:04"}}{{end}}</div>
+    </a>
+  {{else}}
+    <div class="px-4 py-10 text-sm text-gray-500 text-center">No conversations yet.</div>
+  {{end}}
+</div>
+{{end}}

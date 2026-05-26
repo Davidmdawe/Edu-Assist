@@ -1,0 +1,39 @@
+{{define "content"}}
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <a href="/inbox" class="text-sm text-gray-500 hover:text-gray-700">← Back to inbox</a>
+    <h1 class="text-2xl font-semibold mt-1">{{.Conversation.Student.Name}}</h1>
+    <div class="text-sm text-gray-600">{{.Conversation.Subject.Name}} · <span class="font-mono">{{.Conversation.Student.PhoneNumber}}</span></div>
+  </div>
+</div>
+
+<div id="messages"
+     class="bg-white border border-gray-200 rounded-lg p-4 space-y-2 max-h-[70vh] overflow-y-auto"
+     hx-get="/inbox/{{.Conversation.ID}}?partial=messages"
+     hx-trigger="every 5s"
+     hx-swap="innerHTML">
+  {{template "messages_body" .}}
+</div>
+{{end}}
+
+{{define "messages_body"}}
+{{range .Messages}}
+  {{if eq .Direction "in"}}
+    <div class="flex justify-start">
+      <div class="chat-bubble-in rounded-lg px-3 py-2 max-w-[80%] text-sm">
+        {{.Body}}
+        <div class="text-[10px] text-gray-400 mt-1">{{.CreatedAt.Format "Jan 2, 15:04"}}</div>
+      </div>
+    </div>
+  {{else}}
+    <div class="flex justify-end">
+      <div class="chat-bubble-out rounded-lg px-3 py-2 max-w-[80%] text-sm">
+        {{.Body}}
+        <div class="text-[10px] text-gray-500 mt-1 text-right">🤖 {{.CreatedAt.Format "Jan 2, 15:04"}}</div>
+      </div>
+    </div>
+  {{end}}
+{{else}}
+  <div class="text-sm text-gray-500 text-center py-6">No messages yet.</div>
+{{end}}
+{{end}}
